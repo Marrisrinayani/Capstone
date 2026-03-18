@@ -1,0 +1,24 @@
+@if (alertService.isOpen()) {
+<div class="dialog-overlay">
+  <div class="dialog-card">
+    <div class="dialog-icon" [class]="getIconClass()">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" [innerHTML]="getIconSvg()">
+      </svg>
+    </div>
+    
+    <h3 class="dialog-title">{{ alertService.config().title }}</h3>
+    <p class="dialog-message">{{ alertService.config().message }}</p>
+    
+    <div class="dialog-actions">
+      @if (alertService.config().showCancel) {
+        <button (click)="onCancel()" class="btn-cancel">
+          {{ alertService.config().cancelText || 'Cancel' }}
+        </button>
+      }
+      <button (click)="onConfirm()" class="btn-confirm" [class]="getConfirmButtonClass()">
+        {{ alertService.config().confirmText || 'OK' }}
+      </button>
+    </div>
+  </div>
+</div>
+}

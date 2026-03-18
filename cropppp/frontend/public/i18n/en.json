@@ -1,0 +1,19 @@
+{
+  "full_name": "Full Name",
+  "mobile_number": "Mobile Number",
+  "email_address": "Email Address",
+  "security_password": "Security Password",
+  "aadhaar_number": "Aadhaar Number",
+  "total_land_size": "Total Land Size (Acres)",
+  "residential_address": "Residential Address",
+  "personal_information": "Personal Information",
+  "verification_land_details": "Verification & Land Details",
+  "onboard_new_farmer": "Onboard New Farmer",
+  "back_to_dashboard": "Back to Dashboard",
+  "territory": "Territory",
+  "pin_code": "PIN Code",
+  "experience_years": "Experience Years",
+  "submit": "Submit Registration",
+  "loading": "Please wait...",
+  "farmer_category": "Farmer Category"
+}

@@ -1,0 +1,26 @@
+<header class="public-header">
+  <div class="container">
+    <div class="header-content">
+      <div class="logo-container" routerLink="/">
+        <div class="logo-icon">
+          <img src="images/logo.png" alt="Kisan Kavach Logo" style="height: 32px; width: auto;">
+        </div>
+        <span class="logo-text">Kisan Kavach</span>
+      </div>
+
+      <nav class="main-nav">
+        <ul>
+          <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a></li>
+          <li><a routerLink="/features" routerLinkActive="active">Features</a></li>
+          <li><a routerLink="/policies" routerLinkActive="active">Policies</a></li>
+          <li><a routerLink="/contact" routerLinkActive="active">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-login" routerLink="/login">Login</button>
+        <button class="btn-register" routerLink="/register">Get Started</button>
+      </div>
+    </div>
+  </div>
+</header>

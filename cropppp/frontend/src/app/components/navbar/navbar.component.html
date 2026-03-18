@@ -1,0 +1,80 @@
+<nav class="navbar">
+  <div class="navbar-container">
+
+    <!-- Left Section - Logo & Brand -->
+    <div class="navbar-left">
+      <div class="logo-container" routerLink="/" style="cursor: pointer">
+        <div class="logo-icon">
+          <img src="images/logo.png" alt="Kisan Kavach Logo" style="height: 32px; width: auto;">
+        </div>
+        <div class="brand-info">
+          <h1 class="brand-name">Kisan Kavach</h1>
+          <p class="portal-label">{{ roleName() }} Portal</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Section - User Menu -->
+    <div class="navbar-right">
+      <div class="user-menu-container">
+        <button (click)="toggleMenu()" [class.active]="isMenuOpen()" class="user-menu-button" aria-label="User menu"
+          aria-expanded="{{isMenuOpen()}}">
+
+          <div class="user-avatar">
+            <span class="user-avatar-text">{{ userInitial() }}</span>
+          </div>
+
+          <div class="user-info">
+            <p class="user-name">{{ userName() }}</p>
+            <p class="user-role">{{ roleName() }}</p>
+          </div>
+
+          <svg class="dropdown-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </button>
+
+        <!-- Dropdown Menu -->
+        @if (isMenuOpen()) {
+        <div class="dropdown-menu">
+          <div class="dropdown-header">
+            <div class="dropdown-user-name">{{ userName() }}</div>
+            <div class="dropdown-user-role">{{ roleName() }}</div>
+          </div>
+
+          <button (click)="openLogoutDialog()" class="dropdown-item logout" aria-label="Logout">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+            </svg>
+            <span>Logout</span>
+          </button>
+        </div>
+        }
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+<!-- Logout Confirmation Modal -->
+@if(showLogoutDialog()) {
+<div class="logout-modal-overlay">
+  <div class="logout-modal-card">
+    <div class="logout-modal-icon">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+      </svg>
+    </div>
+    <div class="logout-modal-content">
+      <h3>Ready to leave?</h3>
+      <p>You are about to securely log out of the Kisan Kavach portal. Are you sure you want to proceed?</p>
+    </div>
+    <div class="logout-modal-actions">
+      <button class="logout-btn-cancel" (click)="cancelLogout()">Cancel</button>
+      <button class="logout-btn-confirm" (click)="confirmLogout()">Yes, log me out</button>
+    </div>
+  </div>
+</div>
+}

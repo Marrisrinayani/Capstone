@@ -1,0 +1,247 @@
+<app-navbar></app-navbar>
+<app-alert-dialog></app-alert-dialog>
+
+<div class="page-container fade-in">
+    <div class="form-wrapper">
+        <button class="back-link" (click)="goBack()">
+            <span class="back-icon text-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="saas-icon inline" style="width:18px; margin-right:4px;">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+                    </svg>
+                </span> Back to Dashboard
+            </button>
+            <div class="header-identity">
+                <span class="header-badge">
+                   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="saas-icon inline">
+                     <path stroke-linecap="round" stroke-linejoin="round" d="M10.35 1.5a1 1 0 011 .5c.42 1.43 1.25 2.65 2.4 3.4 1.15.75 2.5 1.1 3.9 1a1 1 0 011 1v11a1 1 0 01-1 1c-1.4.1-2.75-.25-3.9-1-1.15-.75-1.98-1.97-2.4-3.4a1 1 0 00-2 0c-.42 1.43-1.25 2.65-2.4 3.4-1.15.75-2.5 1.1-3.9 1a1 1 0 01-1-1v-11a1 1 0 011-1c1.4-.1 2.75.25 3.9 1 1.15.75 1.98 1.97 2.4 3.4a1 1 0 011-.5z" />
+                   </svg>
+                   INSURANCE CLAIMS
+                </span>
+                <h1>File Crop Damage Claim</h1>
+                <p class="subtitle">Report damage accurately for faster compensation. Your details help in quick claim verification and approval.</p>
+            </div>
+        </div>
+
+        <div class="form-content">
+            <form [formGroup]="claimForm" (ngSubmit)="onSubmit()" class="claim-filing-form">
+                
+                <!-- Section 1: Service Selection -->
+                <div class="claim-section-card bounce-in">
+                    <div class="section-badge">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="saas-icon">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                        </svg>
+                        SERVICE SELECTION
+                    </div>
+                    <div class="form-group mb-0">
+                        <label>Select Active Policy/Subscription *</label>
+                        <div class="input-with-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="field-icon" style="width:20px; left:18px;">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0018 4.5h-11.25A2.25 2.25 0 004.5 6.75v12.75c0 1.242 1.008 2.25 2.25 2.25h13.5m-13.5 0V16.5" />
+                            </svg>
+                            <select formControlName="subscriptionId" [class.field-error]="isFieldInvalid('subscriptionId')">
+                                <option [value]="null">-- Select a Subscription --</option>
+                                @for (sub of subscriptions(); track sub.subscriptionId) {
+                                <option [value]="sub.subscriptionId">{{sub.farmerName}} — {{sub.policyName}}</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Damage Assessment -->
+                <div class="claim-section-card bounce-in" style="animation-delay: 0.1s;">
+                    <div class="section-badge">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="saas-icon">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                        </svg>
+                        DAMAGE ASSESSMENT
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Estimated Claim Amount (₹) *</label>
+                            <div class="input-with-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="field-icon" style="width:20px; left:18px;">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                <input type="number" formControlName="claimAmount"
+                                    [class.field-error]="isFieldInvalid('claimAmount')" placeholder="e.g. 25000" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Primary Damage Type *</label>
+                            <div class="input-with-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="field-icon" style="width:20px; left:18px;">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" />
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 18a3.75 3.75 0 00.495-7.467 5.99 5.99 0 00-1.925 3.546 5.974 5.974 0 01-2.133-1A3.75 3.75 0 0012 18z" />
+                                </svg>
+                                <select formControlName="damageType" [class.field-error]="isFieldInvalid('damageType')">
+                                    <option value="">-- Select Type --</option>
+                                    <option value="FLOOD">Flood</option>
+                                    <option value="DROUGHT">Drought</option>
+                                    <option value="PEST">Pest Attack</option>
+                                    <option value="DISEASE">Disease</option>
+                                    <option value="FIRE">Fire</option>
+                                    <option value="STORM">Storm</option>
+                                    <option value="OTHER">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Date of Incident *</label>
+                            <div class="input-with-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="field-icon" style="width:20px; left:18px;">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+                                </svg>
+                                <input type="date" formControlName="damageDate" [max]="todayDate"
+                                    [class.field-error]="isFieldInvalid('damageDate')" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Incident Location *</label>
+                            <div class="input-with-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="field-icon" style="width:20px; left:18px;">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                                </svg>
+                                <input type="text" formControlName="incidentLocation"
+                                    [class.field-error]="isFieldInvalid('incidentLocation')"
+                                    placeholder="Village or GPS Coordinates" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-0">
+                        <label>Detailed Damage Description *</label>
+                        <div class="input-with-icon align-start">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="field-icon" style="width:20px; left:18px; top:18px;">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687 1.688a1.875 1.875 0 11-2.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
+                            </svg>
+                            <textarea formControlName="damageDescription" rows="4"
+                                [class.field-error]="isFieldInvalid('damageDescription')"
+                                placeholder="Describe the extent of damage and provide any context..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Supporting Documents -->
+                <div class="claim-section-card bounce-in" style="animation-delay: 0.2s;">
+                    <div class="section-badge">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="saas-icon">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M18.375 12.739l-7.693 7.693a4.5 4.5 0 01-6.364-6.364l10.94-10.94a3 3 0 114.243 4.243L8.767 18.103a1.5 1.5 0 01-2.122-2.122l7.879-7.879" />
+                        </svg>
+                        SUPPORTING DOCUMENTS
+                    </div>
+                    
+                    <div class="form-group mb-0">
+                        <label>Upload Proof Documents (Optional)</label>
+                        <p class="field-hint">Securely upload photos of damage, field reports, or certificates. High quality images help faster verification.</p>
+                        
+                        <div class="file-upload-area">
+                            <input type="file" 
+                                   id="fileInput" 
+                                   multiple 
+                                   accept=".jpg,.jpeg,.png,.pdf,.doc,.docx"
+                                   (change)="onFileSelected($event)"
+                                   style="display: none;">
+                            
+                            <div class="upload-dropzone" (click)="triggerFileInput()">
+                                <div class="upload-illustration">
+                                    <span class="illust-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:32px; height:32px; color:#2E7D32;">
+                                          <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15a2.25 2.25 0 002.25-2.25V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
+                                          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z" />
+                                        </svg>
+                                    </span>
+                                    <span class="illust-icon doc">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:32px; height:32px; color:#2E7D32;">
+                                          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                                        </svg>
+                                    </span>
+                                    <span class="illust-icon map">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:32px; height:32px; color:#2E7D32;">
+                                          <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                                          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                                        </svg>
+                                    </span>
+                                </div>
+                                <div class="upload-text">
+                                    <strong>Upload Damage Evidence</strong>
+                                    <span>Drag and drop or click to browse</span>
+                                </div>
+                                <div class="upload-hint">Supported: JPG, PNG, PDF up to 10MB</div>
+                            </div>
+                        </div>
+
+                        <!-- Uploaded Files List -->
+                        @if (uploadedFiles().length > 0) {
+                        <div class="uploaded-files-list">
+                            <h4>Uploaded Evidence ({{uploadedFiles().length}})</h4>
+                            @for (uploadedFile of uploadedFiles(); track $index) {
+                            <div class="uploaded-file-item">
+                                <div class="file-info">
+                                    <div class="file-icon">{{getFileIcon(uploadedFile.file)}}</div>
+                                    <div class="file-details">
+                                        <div class="file-name">{{uploadedFile.file.name}}</div>
+                                        <div class="file-size">{{formatFileSize(uploadedFile.file.size)}}</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="file-type-selector">
+                                    <select [(ngModel)]="uploadedFile.documentType" 
+                                            (change)="updateDocumentType($index, uploadedFile.documentType)"
+                                            class="document-type-select">
+                                        @for (docType of documentTypes; track docType.value) {
+                                        <option [value]="docType.value">{{docType.label}}</option>
+                                        }
+                                    </select>
+                                </div>
+                                
+                                <button type="button" 
+                                        class="remove-file-btn" 
+                                        (click)="removeFile($index)"
+                                        title="Remove file">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" style="width:14px; height:14px;">
+                                      <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                                    </svg>
+                                </button>
+                            </div>
+                            }
+                        </div>
+                        }
+                    </div>
+                </div>
+
+                @if (errorMessage()) {
+                <div class="alert alert-error fade-in">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="saas-icon" style="color:#991B1B;">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                    </svg> {{errorMessage()}}
+                </div>
+                }
+
+                @if (successMessage()) {
+                <div class="alert alert-success fade-in">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="saas-icon" style="color:#065F46;">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg> {{successMessage()}}
+                </div>
+                }
+
+
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" (click)="goBack()">Discard</button>
+                    <button type="submit" class="btn-submit-premium" [disabled]="loadingService.isLoading() || claimForm.invalid">
+                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="saas-icon inline" style="color:white; width:18px; margin-right:4px;">
+                           <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+                         </svg>
+                         Submit Insurance Claim
+                    </button>
+                </div>
+            </form>
+        </div>
+</div>

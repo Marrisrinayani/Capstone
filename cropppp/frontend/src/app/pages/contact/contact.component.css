@@ -1,0 +1,128 @@
+.contact-page {
+  background-color: #E8F5E9;
+  min-height: 100vh;
+  padding-bottom: 80px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.page-header {
+  padding: 100px 0 60px;
+  text-align: center;
+  background: #E8F5E9;
+  border-bottom: 1px solid #E6EDE8;
+}
+
+.page-title {
+  font-size: 48px;
+  font-weight: 800;
+  color: #1a1a1a;
+  margin-bottom: 16px;
+}
+
+.highlight {
+  color: #2E7D32;
+}
+
+.page-subtitle {
+  font-size: 18px;
+  color: #6B7280;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contact-section {
+  padding: 80px 0;
+}
+
+.contact-container-centered {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.info-card {
+  background: #F1F8E9; /* Light Green (Very Light) */
+  border-radius: 24px;
+  padding: 60px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  border: 1px solid #B2D8B4;
+  width: 100%;
+  max-width: 600px;
+  text-align: left;
+}
+
+.info-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #1F2937;
+  margin-bottom: 16px;
+}
+
+.info-text {
+  font-size: 16px;
+  color: #6B7280;
+  line-height: 1.6;
+  margin-bottom: 40px;
+}
+
+.info-details {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-bottom: 0;
+}
+
+.info-item {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.icon-wrapper {
+  width: 48px;
+  height: 48px;
+  background: rgba(46, 125, 50, 0.1);
+  color: #2E7D32;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.info-item label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #9CA3AF;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.info-item p, .info-item a {
+  font-size: 17px;
+  color: #1F2937;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.info-item a:hover {
+  color: #2E7D32;
+}
+
+@media (max-width: 640px) {
+  .info-card {
+    padding: 32px 24px;
+    border-radius: 20px;
+  }
+  
+  .page-title {
+    font-size: 36px;
+  }
+}

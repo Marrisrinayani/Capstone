@@ -1,0 +1,72 @@
+<app-public-header></app-public-header>
+
+<div class="contact-page">
+  <!-- Hero Header -->
+  <header class="page-header">
+    <div class="container">
+      <h1 class="page-title">Contact <span class="highlight">Kisan Kavach</span></h1>
+      <p class="page-subtitle">Need help with crop insurance, policies, or claims? Reach out to our support team.</p>
+    </div>
+  </header>
+
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-container-centered">
+        <!-- Contact Info Card -->
+        <div class="info-card">
+          <h2 class="info-title">Support Channels</h2>
+          <p class="info-text">Our dedicated team is ready to assist you through any of the following channels.</p>
+          
+          <div class="info-details">
+            <!-- Email -->
+            <div class="info-item">
+              <div class="icon-wrapper">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </div>
+              <div>
+                <label>Support Email</label>
+                <p><a [href]="'mailto:' + contactInfo.email">{{contactInfo.email}}</a></p>
+              </div>
+            </div>
+
+            <!-- Phone -->
+            <div class="info-item">
+              <div class="icon-wrapper">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l2.27-2.27a2 2 0 0 1 2.11-.45 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <label>Phone</label>
+                <p>{{contactInfo.phone}}</p>
+              </div>
+            </div>
+
+            <!-- Location -->
+            <div class="info-item">
+              <div class="icon-wrapper">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <label>Office Location</label>
+                <p>{{contactInfo.location}}</p>
+              </div>
+            </div>
+
+            <!-- Hours -->
+            <div class="info-item">
+              <div class="icon-wrapper">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <label>Support Hours</label>
+                <p>{{contactInfo.hours}}</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<app-public-footer></app-public-footer>

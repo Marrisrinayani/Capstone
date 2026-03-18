@@ -1,0 +1,19 @@
+{
+  "full_name": "పూర్తి పేరు",
+  "mobile_number": "మొబైల్ నంబర్",
+  "email_address": "ఇమెయిల్ అడ్రస్",
+  "security_password": "సెక్యూరిటీ పాస్‌వర్డ్",
+  "aadhaar_number": "ఆధార్ నంబర్",
+  "total_land_size": "మొత్తం భూమి పరిమాణం (ఎకరాలు)",
+  "residential_address": "నివాస చిరునామా",
+  "personal_information": "వ్యక్తిగత సమాచారం",
+  "verification_land_details": "ధృవీకరణ మరియు భూమి వివరాలు",
+  "onboard_new_farmer": "కొత్త రైతు నమోదు",
+  "back_to_dashboard": "డ్యాష్‌బోర్డ్‌కు తిరిగి వెళ్ళు",
+  "territory": "ప్రాంతం",
+  "pin_code": "పిన్ కోడ్",
+  "experience_years": "అనుభవ సంవత్సరాలు",
+  "submit": "నమోదును సమర్పించండి",
+  "loading": "వేచి ఉండండి...",
+  "farmer_category": "రైతు వర్గం"
+}

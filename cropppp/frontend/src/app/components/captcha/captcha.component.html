@@ -1,0 +1,64 @@
+<div class="captcha-container">
+  <div class="captcha-header">
+    <span class="captcha-icon">🔒</span>
+    <span class="captcha-label">Security Verification</span>
+  </div>
+  
+  <div class="captcha-challenge">
+    <div class="captcha-display">
+      <div class="code-container">
+        <div 
+          class="captcha-code" 
+          [innerHTML]="challenge?.displayCode || 'Loading...'"
+          [class.loading]="!challenge">
+        </div>
+        <button 
+          type="button" 
+          class="refresh-btn" 
+          (click)="refreshChallenge()"
+          [disabled]="disabled()"
+          title="Generate new code">
+          🔄
+        </button>
+      </div>
+      <div class="captcha-instruction">
+        Type the code shown above
+      </div>
+    </div>
+    
+    <div class="input-container">
+      <input 
+        type="text" 
+        class="captcha-input"
+        [class.error]="showError()"
+        [class.success]="isValid()"
+        placeholder="Enter code here"
+        [disabled]="disabled()"
+        [value]="userInput()"
+        (input)="onInputChange($any($event.target).value)"
+        maxlength="6"
+        autocomplete="off"
+        spellcheck="false">
+      
+      <div class="validation-icon">
+        @if (isValid()) {
+          <span class="success-icon">✓</span>
+        } @else if (showError()) {
+          <span class="error-icon">✗</span>
+        }
+      </div>
+    </div>
+  </div>
+  
+  @if (showError()) {
+    <div class="error-message">
+      Code doesn't match. Please try again or refresh for a new code.
+    </div>
+  }
+  
+  @if (isValid()) {
+    <div class="success-message">
+      ✓ Code verified successfully
+    </div>
+  }
+</div>

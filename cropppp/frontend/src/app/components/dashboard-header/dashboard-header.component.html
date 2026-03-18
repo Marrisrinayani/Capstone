@@ -1,0 +1,23 @@
+<div class="dashboard-header">
+  <div class="header-left">
+    <div class="header-title-section">
+      <h1 class="header-title">{{ title }}</h1>
+      @if (subtitle) {
+      <p class="header-subtitle">{{ subtitle }}</p>
+      }
+    </div>
+  </div>
+
+  <div class="header-right">
+    @if (showSearch) {
+    <div class="search-container">
+      <button class="search-icon" (click)="onSearchChange(searchInput.value)" aria-label="Search">🔍</button>
+      <input #searchInput type="text" class="search-input" [placeholder]="searchPlaceholder" [value]="searchValue"
+        (input)="onSearchChange(searchInput.value)" (keyup.enter)="onSearchChange(searchInput.value)" />
+    </div>
+    }
+    <div class="header-actions">
+      <ng-content></ng-content>
+    </div>
+  </div>
+</div>

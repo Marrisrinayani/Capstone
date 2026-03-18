@@ -1,0 +1,55 @@
+<app-public-header></app-public-header>
+
+<div class="policies-page">
+  <!-- Hero Header -->
+  <header class="page-header">
+    <div class="container">
+      <h1 class="page-title">Insurance <span class="highlight">Coverage</span></h1>
+      <p class="page-subtitle">We offer tailored insurance solutions to protect your hard work and ensure financial stability for every season.</p>
+    </div>
+  </header>
+
+  <!-- Policies Section -->
+  <section class="policies-section">
+    <div class="container">
+      <div class="policies-grid">
+        <div *ngFor="let category of policyCategories" class="policy-card">
+          <div class="policy-header">
+            <div class="policy-icon-wrapper">
+              <ng-container [ngSwitch]="category.icon">
+                <svg *ngSwitchCase="'leaf'" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-leaf"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 3.33 1 8a13 13 0 0 1-13 13h-2C4 23 4 21 5 20s3-1 6-1Z"/><path d="M5 20v-5"/></svg>
+                <svg *ngSwitchCase="'apple'" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-apple"><path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78c0 4.22 3 12.22 6 12.22 1.25 0 2.5-1.06 4-1.06Z"/><path d="M12 5V2"/></svg>
+                <svg *ngSwitchCase="'cloud-sun'" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cloud-sun"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></svg>
+              </ng-container>
+            </div>
+            <h3 class="policy-title">{{category.title}}</h3>
+          </div>
+          <p class="policy-description">{{category.description}}</p>
+          
+          <div class="coverage-list">
+            <h4 class="coverage-heading">Key Coverages:</h4>
+            <ul>
+              <li *ngFor="let item of category.coverage">
+                <span class="check-icon">✓</span>
+                {{item}}
+              </li>
+            </ul>
+          </div>
+
+          <div class="policy-actions">
+            <button class="btn-primary full-width" routerLink="/contact">Contact an Agent</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="info-strip">
+    <div class="container text-center">
+      <p>Looking for a custom plan? <a routerLink="/contact">Talk to our experts today.</a></p>
+    </div>
+  </section>
+</div>
+
+<app-public-footer></app-public-footer>

@@ -1,0 +1,126 @@
+<app-navbar></app-navbar>
+
+<div class="page-container fade-in">
+    <div class="form-wrapper">
+        <div class="form-header text-center">
+            <button class="back-link" (click)="cancel()">
+                <span class="back-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="saas-icon inline" style="margin-right:4px;">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+                    </svg>
+                </span> Back to Dashboard
+            </button>
+            <div style="clear: both;"></div>
+            <h1>Add New Claim Officer</h1>
+            <p class="subtitle">Register a new officer to handle and review insurance claims.</p>
+        </div>
+
+        <div class="form-card card-glow">
+            <form [formGroup]="officerForm" (ngSubmit)="onSubmit()" class="premium-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="saas-icon inline" style="margin-right:0;">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                                </svg>
+                            </span>
+                            <input type="text" formControlName="fullName" placeholder="Enter full name"
+                                [class.invalid]="isFieldInvalid('fullName')" />
+                        </div>
+                        @if (isFieldInvalid('fullName')) {
+                        <span class="field-error">Full name is required</span>
+                        }
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="saas-icon inline" style="margin-right:0;">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                                </svg>
+                            </span>
+                            <input type="email" formControlName="email" placeholder="officer@kisankavach.in"
+                                [class.invalid]="isFieldInvalid('email')" />
+                        </div>
+                        @if (isFieldInvalid('email')) {
+                        <span class="field-error">Valid email is required</span>
+                        }
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="saas-icon inline" style="margin-right:0;">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-2.824-1.47-5.112-3.758-6.582-6.582l1.293-.97c.362-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H3.75A2.25 2.25 0 001.5 4.5v2.25z" />
+                                </svg>
+                            </span>
+                            <input type="tel" formControlName="phone" placeholder="+91 XXXXXXXXXX"
+                                [class.invalid]="isFieldInvalid('phone')" />
+                        </div>
+                        @if (isFieldInvalid('phone')) {
+                        <span class="field-error">Valid phone number is required</span>
+                        }
+                    </div>
+
+                    <div class="form-group">
+                        <label>Password *</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="saas-icon inline" style="margin-right:0;">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                                </svg>
+                            </span>
+                            <input type="password" formControlName="password" placeholder="Minimum 6 characters"
+                                [class.invalid]="isFieldInvalid('password')" />
+                        </div>
+                        @if (isFieldInvalid('password')) {
+                        <span class="field-error">Min 6 characters required</span>
+                        }
+                    </div>
+                </div>
+
+                <div class="info-note">
+                    <span class="note-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="saas-icon inline" style="margin-right:4px;">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+                        </svg>
+                    </span>
+                    <p>Officers will use these credentials to log in and process assigned claims.</p>
+                </div>
+
+                @if (errorMessage()) {
+                <div class="error-toast">
+                    <span class="icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="saas-icon inline" style="margin-right:4px;">
+                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+                        </svg>
+                    </span>
+                    <span class="msg">{{errorMessage()}}</span>
+                </div>
+                }
+
+                @if (successMessage()) {
+                <div class="success-toast">
+                    <span class="icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="saas-icon inline" style="margin-right:4px;">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </span>
+                    <span class="msg">{{successMessage()}}</span>
+                </div>
+                }
+
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" (click)="cancel()">Cancel</button>
+                    <button type="submit" class="btn-submit" [disabled]="loadingService.isLoading()">
+                        Create Officer Account
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
